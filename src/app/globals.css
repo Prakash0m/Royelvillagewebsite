@@ -1,0 +1,424 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --color-rv-navy: #123454;
+  --color-rv-navy-deep: #0c2339;
+  --color-rv-navy-soft: #1b446c;
+  --color-rv-green: #91b900;
+  --color-rv-green-hover: #a0cc00;
+  --color-rv-green-text: var(--rv-green-text);
+  --color-rv-white: var(--rv-surface-white);
+  --color-rv-bg: var(--rv-bg);
+  --color-rv-cream: var(--rv-cream);
+  --color-rv-cream-dark: var(--rv-cream-dark);
+  --color-rv-ink: var(--rv-ink);
+  --color-rv-muted: var(--rv-muted);
+  --color-rv-border: var(--rv-border);
+
+  --font-sans: var(--font-inter), var(--font-noto-arabic), system-ui, -apple-system, sans-serif;
+  --font-arabic: var(--font-noto-arabic), var(--font-inter), system-ui, sans-serif;
+}
+
+/* Day View (default crisp Qatar limestone & alabaster palette) */
+:root {
+  color-scheme: light;
+  --rv-navy: #123454;
+  --rv-navy-deep: #0c2339;
+  --rv-green: #91b900;
+  --rv-green-text: #536b00;
+  --rv-surface-white: #ffffff;
+  --rv-card-bg: #ffffff;
+  --rv-bg: #f8f9f7;
+  --rv-cream: #f5f0e7;
+  --rv-cream-dark: #eae2d4;
+  --rv-ink: #102b46;
+  --rv-muted: #4b6176;
+  --rv-border: #dde2e6;
+}
+
+/* Night View (Doha midnight twilight architectural palette) */
+:root.dark {
+  color-scheme: dark;
+  --rv-green-text: #a9d516;
+  --rv-surface-white: #0c1d30;
+  --rv-card-bg: #10263d;
+  --rv-bg: #071320;
+  --rv-cream: #0e2135;
+  --rv-cream-dark: #152e48;
+  --rv-ink: #e5ecf2;
+  --rv-muted: #a6b7c8;
+  --rv-border: rgba(255, 255, 255, 0.12);
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: var(--rv-bg);
+  color: var(--rv-ink);
+  font-family: var(--font-inter), var(--font-noto-arabic), system-ui, -apple-system, sans-serif;
+  overflow-x: clip;
+  text-rendering: optimizeLegibility;
+  transition: background-color 280ms ease, color 280ms ease;
+}
+
+html[lang="ar"] body {
+  font-family: var(--font-noto-arabic), var(--font-inter), system-ui, sans-serif;
+  line-height: 1.75;
+}
+
+/* Native accessible focus indicators */
+:where(a, button, input, select, textarea, summary, [tabindex="0"]):focus-visible {
+  outline: 2.5px solid var(--rv-green);
+  outline-offset: 3px;
+}
+
+/* Native modal dialog scroll containment (per Modern Web Guidance — never lock html/body) */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgba(7, 21, 37, 0.78);
+  backdrop-filter: blur(6px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog[open] {
+    animation: rv-dialog-in 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  dialog[open]::backdrop {
+    animation: rv-backdrop-in 220ms ease-out both;
+  }
+}
+
+@keyframes rv-dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes rv-backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Visually hidden utility keeping live regions & labels accessible */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Contact form deferred validation styling (:user-invalid + fallback class) */
+.rv-field-input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.75rem 1rem;
+  font-size: max(1rem, 1em);
+  line-height: 1.5;
+  color: var(--rv-ink);
+  background-color: var(--rv-card-bg);
+  border: 1px solid #8a9bad;
+  border-radius: 0.5rem;
+  transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease;
+}
+
+:root.dark .rv-field-input {
+  border-color: rgba(255, 255, 255, 0.22);
+  background-color: #091828;
+}
+
+.rv-field-input:hover {
+  border-color: var(--rv-navy);
+}
+
+:root.dark .rv-field-input:hover {
+  border-color: var(--rv-green);
+}
+
+.rv-field-error {
+  display: none;
+  margin-top: 0.375rem;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: #b42318;
+}
+
+:root.dark .rv-field-error {
+  color: #fda29b;
+}
+
+:is(.rv-field-input:user-invalid, .rv-field-input.user-invalid-fallback) {
+  border-color: #b42318;
+  background-color: #fef3f2;
+}
+
+:root.dark :is(.rv-field-input:user-invalid, .rv-field-input.user-invalid-fallback) {
+  border-color: #f97066;
+  background-color: rgba(249, 112, 102, 0.12);
+}
+
+:is(.rv-field-input:user-invalid, .rv-field-input.user-invalid-fallback) + .rv-field-error {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+:is(.rv-field-input:user-valid, .rv-field-input.user-valid-fallback) {
+  border-color: #466100;
+}
+
+:root.dark :is(.rv-field-input:user-valid, .rv-field-input.user-valid-fallback) {
+  border-color: #91b900;
+}
+
+/* Scroll-down subtle hairline indicator */
+@media (prefers-reduced-motion: no-preference) {
+  .rv-scroll-cue {
+    animation: rv-cue-drift 2.4s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  }
+}
+
+@keyframes rv-cue-drift {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 0.65;
+  }
+  50% {
+    transform: translateY(7px);
+    opacity: 1;
+  }
+}
+
+/* Subtle architectural card elevation (auto-adapts Day/Night) */
+.rv-card-surface {
+  background-color: var(--rv-card-bg);
+  border: 1px solid var(--rv-border);
+  box-shadow: 0 1px 2px rgba(18, 52, 84, 0.04), 0 10px 30px -18px rgba(18, 52, 84, 0.14);
+  transition: background-color 280ms ease, border-color 280ms ease;
+}
+
+:root.dark .rv-card-surface {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 18px 40px -22px rgba(0, 0, 0, 0.65);
+}
+
+/* Apple iOS 27-inspired Liquid Glass surfaces — clean, single-layer, no double borders */
+.rv-header-glass-light {
+  background: rgba(248, 249, 247, 0.72);
+  border-bottom: 1px solid rgba(18, 52, 84, 0.06);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+}
+
+:root.dark .rv-header-glass-light {
+  background: rgba(7, 19, 32, 0.72);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.rv-liquid-capsule-light {
+  background: rgba(18, 52, 84, 0.055);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow:
+    inset 0 1px 2px rgba(18, 52, 84, 0.05),
+    0 1px 0 rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(24px) saturate(190%);
+  -webkit-backdrop-filter: blur(24px) saturate(190%);
+}
+
+:root.dark .rv-liquid-capsule-light {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+.rv-liquid-capsule-dark {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 8px 28px -12px rgba(4, 12, 24, 0.45);
+  backdrop-filter: blur(24px) saturate(170%);
+  -webkit-backdrop-filter: blur(24px) saturate(170%);
+}
+
+.rv-liquid-pill-active-light {
+  background: linear-gradient(180deg, #ffffff 0%, #f5f7f9 100%);
+  box-shadow:
+    0 3px 10px -3px rgba(12, 35, 57, 0.16),
+    0 1px 2px rgba(12, 35, 57, 0.06),
+    inset 0 1px 0 #ffffff;
+}
+
+:root.dark .rv-liquid-pill-active-light {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.22) 0%,
+    rgba(255, 255, 255, 0.11) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    0 2px 10px -2px rgba(0, 0, 0, 0.36);
+}
+
+.rv-liquid-pill-active-dark {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.22) 0%,
+    rgba(255, 255, 255, 0.12) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    0 2px 8px -2px rgba(0, 0, 0, 0.28);
+}
+
+.rv-liquid-chip-dark {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.20);
+  backdrop-filter: blur(20px) saturate(170%);
+  -webkit-backdrop-filter: blur(20px) saturate(170%);
+}
+
+.rv-liquid-chip-light {
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(18, 52, 84, 0.10);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 1px 3px rgba(18, 52, 84, 0.05);
+  backdrop-filter: blur(20px) saturate(170%);
+  -webkit-backdrop-filter: blur(20px) saturate(170%);
+}
+
+:root.dark .rv-liquid-chip-light {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.20);
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+  .rv-header-glass-light {
+    background: rgba(255, 255, 255, 0.97);
+  }
+  :root.dark .rv-header-glass-light {
+    background: rgba(7, 19, 32, 0.96);
+  }
+  .rv-liquid-capsule-light {
+    background: rgba(18, 52, 84, 0.08);
+  }
+  .rv-liquid-capsule-dark,
+  .rv-liquid-chip-dark {
+    background: rgba(12, 35, 57, 0.85);
+  }
+  .rv-liquid-chip-light {
+    background: rgba(255, 255, 255, 0.95);
+  }
+}
+
+.rv-liquid-sheet {
+  background: rgba(248, 249, 247, 0.92);
+  border-inline-start: 1px solid rgba(18, 52, 84, 0.08);
+  box-shadow: -20px 0 50px -24px rgba(12, 35, 57, 0.30);
+  backdrop-filter: blur(28px) saturate(185%);
+  -webkit-backdrop-filter: blur(28px) saturate(185%);
+}
+
+:root.dark .rv-liquid-sheet {
+  background: rgba(9, 22, 36, 0.90);
+  border-inline-start: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+  .rv-liquid-sheet {
+    background: rgba(255, 255, 255, 0.98);
+  }
+  :root.dark .rv-liquid-sheet {
+    background: rgba(9, 22, 36, 0.98);
+  }
+}
+
+/* Tactile luxury WhatsApp glass pills */
+.rv-wa-glass-dark {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.06) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 8px 24px -10px rgba(4, 12, 24, 0.5);
+  backdrop-filter: blur(22px) saturate(175%);
+  -webkit-backdrop-filter: blur(22px) saturate(175%);
+}
+
+.rv-wa-glass-dark:hover {
+  background: linear-gradient(180deg, rgba(37, 211, 102, 0.22) 0%, rgba(255, 255, 255, 0.10) 100%);
+  border-color: rgba(67, 234, 128, 0.45);
+}
+
+.rv-wa-navy {
+  background: linear-gradient(180deg, #173f66 0%, #0d2842 100%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.20),
+    0 10px 26px -12px rgba(12, 35, 57, 0.55);
+}
+
+.rv-wa-navy:hover {
+  background: linear-gradient(180deg, #1d4d7b 0%, #113252 100%);
+}
+
+.rv-wa-emerald {
+  background: linear-gradient(180deg, #15803d 0%, #0f5e2c 100%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.26),
+    0 10px 26px -10px rgba(15, 94, 44, 0.55);
+}
+
+.rv-wa-emerald:hover {
+  background: linear-gradient(180deg, #169044 0%, #116b33 100%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rv-wa-pulse-ring {
+    animation: rv-wa-ping 2.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  }
+}
+
+@keyframes rv-wa-ping {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  70%, 100% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}

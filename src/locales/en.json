@@ -1,0 +1,278 @@
+{
+  "meta": {
+    "siteTitle": "Royal Village Qatar | Details That Make the Difference",
+    "siteDescription": "Royal Village Qatar (@royalvillage.qa) — details that make the difference across all types of interior and exterior finishes, decorations, and fit-outs in Qatar.",
+    "homeTitle": "Royal Village Qatar | A Better Way to Live in Qatar",
+    "homeDescription": "Discover Royal Village Qatar (@royalvillage.qa): interior and exterior finishes, decorative works, villa detailing, and refined living spaces across Qatar.",
+    "aboutTitle": "About Royal Village | Royal Village Qatar",
+    "aboutDescription": "Learn about Royal Village Qatar (@royalvillage.qa) — details that make the difference in interior and exterior finishes and decorations.",
+    "servicesTitle": "Services | Royal Village Qatar",
+    "servicesDescription": "Explore Royal Village Qatar services across interior finishes, exterior facades, majlis & living spaces, renovation, stone detailing, and commercial fit-outs.",
+    "projectsTitle": "Our Work | Royal Village Qatar",
+    "projectsDescription": "Explore Royal Village Qatar's work across majlis interiors, luxury bedroom suites, marble feature walls, and interior finishing in Doha, Qatar.",
+    "contactTitle": "Contact Us | Royal Village Qatar",
+    "contactDescription": "Connect with Royal Village Qatar via WhatsApp, phone, email, or our inquiry form to discuss your upcoming property or design project."
+  },
+  "common": {
+    "brandName": "Royal Village",
+    "brandTagline": "Qatar",
+    "placeholderTag": "Editable Placeholder",
+    "placeholderBanner": "Preview Mode: Placeholder visuals, project details, and contact details are shown until official Royal Village Qatar assets are supplied.",
+    "learnMore": "Learn More",
+    "viewDetails": "View Details",
+    "exploreProjects": "Explore Our Work",
+    "contactUs": "Contact Us",
+    "whatsappCta": "Chat on WhatsApp",
+    "whatsappShort": "WhatsApp",
+    "inquireWhatsapp": "Inquire via WhatsApp",
+    "close": "Close",
+    "previous": "Previous",
+    "next": "Next",
+    "pause": "Pause",
+    "play": "Play",
+    "backToProjects": "Back to Work",
+    "switchLanguage": "Switch language to Arabic",
+    "skipToContent": "Skip to main content",
+    "openMenu": "Open navigation menu",
+    "closeMenu": "Close navigation menu",
+    "navAriaLabel": "Primary navigation",
+    "footerAriaLabel": "Footer navigation",
+    "breadcrumbHome": "Home",
+    "scrollIndicator": "Scroll to explore"
+  },
+  "nav": {
+    "home": "Home",
+    "about": "About Us",
+    "services": "Services",
+    "projects": "Our Work",
+    "properties": "Properties",
+    "media": "Videos",
+    "contact": "Contact"
+  },
+  "hero": {
+    "eyebrow": "Royal Village · Details That Make the Difference",
+    "headline": "A Better Way to Live in Qatar",
+    "subtitle": "All types of interior and exterior finishes and decorations. Modern spaces, refined detailing, and a trusted partner in Qatar.",
+    "primaryCta": "Explore Our Work",
+    "secondaryCta": "Contact Us",
+    "whatsappHint": "Start a conversation directly on WhatsApp"
+  },
+  "about": {
+    "eyebrow": "About Royal Village",
+    "title": "Details That Make the Difference in Every Space",
+    "intro": "Royal Village Trading & Contracting specializes in interior and exterior finishes, decorative craftsmanship, and complete space transformations across Doha and Qatar — turning villas, majlis lounges, and commercial interiors into calm, enduring spaces.",
+    "body": "Every project starts with listening closely to how you live or host, then uniting thoughtful design direction, honest material selection, and clean on-site execution.",
+    "missionTitle": "Our Mission",
+    "missionBody": "Deliver refined interior and exterior finishes in Qatar with honest guidance, cohesive materials, and clean workmanship.",
+    "visionTitle": "Our Vision",
+    "visionBody": "Be Qatar’s trusted name for contemporary finishing — defined by timeless restraint, precision, and lasting comfort.",
+    "valuesTitle": "Core Values",
+    "values": [
+      {
+        "title": "Detail-Obsessed Finish",
+        "description": "Every edge, vein, and lighting line precisely aligned."
+      },
+      {
+        "title": "Honest, Clear Process",
+        "description": "Direct communication and transparent scope at every stage."
+      },
+      {
+        "title": "Tailored to Qatar Living",
+        "description": "Materials chosen for Gulf light, privacy, and durability."
+      },
+      {
+        "title": "Built Around You",
+        "description": "Designed around how your family lives and hosts."
+      }
+    ],
+    "cta": "Discover Our Story",
+    "imageCaption": "Royal Village Qatar — Interior & Exterior Finishing Excellence",
+    "editNote": "Replace company history, mission, vision, and photography in src/locales/en.json and src/locales/ar.json once confirmed."
+  },
+  "services": {
+    "eyebrow": "Our Services",
+    "title": "Interior & Exterior Finishes Crafted with Precision",
+    "subtitle": "Focused on all types of interior and exterior finishes and decorations in Qatar — confirm each expanded category against Royal Village's official scope.",
+    "scopeTitle": "Typical Scope",
+    "editNote": "Editable service catalog — update or remove unconfirmed categories in src/data/services.ts.",
+    "inquireService": "Ask on WhatsApp",
+    "viewAll": "View All Services"
+  },
+  "projects": {
+    "eyebrow": "Featured Work",
+    "title": "Selected Interior & Finishing Work",
+    "subtitle": "Explore real Barwa Al Wakrah majlis interiors, luxury bedroom suites, sculpted marble media walls, and finishing craft by Royal Village Qatar.",
+    "editNote": "Interior finishing showcases by Royal Village Qatar (@royalvillage.qa) — more work coming soon.",
+    "categories": {
+      "all": "All",
+      "residential": "Residential",
+      "villas": "Villas",
+      "interior-design": "Interior Design",
+      "commercial": "Commercial",
+      "renovation": "Renovation"
+    },
+    "viewAll": "View All Work",
+    "specsTitle": "Project Specifications",
+    "highlightsTitle": "Key Considerations",
+    "overviewTitle": "Project Overview",
+    "galleryTitle": "Visual Gallery",
+    "relatedTitle": "More Showcases",
+    "emptyCategory": "No showcases are currently listed under this category.",
+    "ctaTitle": "Planning a similar space in Qatar?",
+    "ctaBody": "Share your brief, plot details, or inspiration directly with Royal Village on WhatsApp."
+  },
+  "properties": {
+    "eyebrow": "Property Showcase",
+    "title": "Curated Spaces & Opportunities",
+    "subtitle": "Structured property showcase ready for verified availability, locations, and specifications.",
+    "disclaimer": "Editable showcase: No prices, sizes, street addresses, or availability claims are published here until verified Royal Village listing data is provided.",
+    "inquireButton": "Request Details"
+  },
+  "instagram": {
+    "eyebrow": "Media & Reels",
+    "title": "Discover Our Latest Work",
+    "subtitle": "Follow @royalvillage.qa for our latest interior and exterior finishes, decorations, and projects.",
+    "watchOnInstagram": "Watch on Instagram",
+    "viewProfile": "Follow @royalvillage.qa",
+    "playPreview": "Open Reel",
+    "embedNotice": "Official Instagram embeds load only after you click to protect page speed and privacy.",
+    "embedPlaceholderTitle": "Instagram Reel Placeholder",
+    "embedPlaceholderBody": "Add an official public Instagram Reel URL (and optional local MP4/WebM file) in src/data/instagram.ts to play live video inside this viewer.",
+    "loadEmbed": "Load Official Instagram Embed",
+    "localVideoLabel": "Playing local project video",
+    "unavailableTitle": "Embed Unavailable",
+    "unavailableBody": "Instagram may restrict embedded playback in some browsers. You can open the Reel directly on Instagram instead.",
+    "editNote": "Replace placeholder links in src/data/instagram.ts with official Royal Village Instagram Reel URLs."
+  },
+  "whyChooseUs": {
+    "eyebrow": "Why Royal Village",
+    "title": "Principles Behind Every Conversation and Build",
+    "subtitle": "Focused commitments centered on clarity, modern taste, and dependable execution.",
+    "items": [
+      {
+        "title": "Quality-Focused Approach",
+        "description": "Every finish, junction, and specification is evaluated for lasting durability and visual harmony.",
+        "icon": "shield-check"
+      },
+      {
+        "title": "Modern Design",
+        "description": "Clean contemporary architecture and interiors attuned to light, privacy, and Qatar's climate.",
+        "icon": "layers"
+      },
+      {
+        "title": "Professional Service",
+        "description": "Organized coordination and clear milestones across design, renovation, and delivery stages.",
+        "icon": "award"
+      },
+      {
+        "title": "Customer Satisfaction",
+        "description": "Decisions remain anchored in how you live, host, or operate inside the finished space.",
+        "icon": "heart-handshake"
+      },
+      {
+        "title": "Attention to Detail",
+        "description": "Disciplined material alignment, proportion, and lighting elevate every room and facade.",
+        "icon": "sparkles"
+      },
+      {
+        "title": "Trusted Partnership",
+        "description": "Direct, accessible communication from initial inquiry through final walkthrough.",
+        "icon": "compass"
+      }
+    ]
+  },
+  "process": {
+    "eyebrow": "Our Process",
+    "title": "A Clear Three-Step Journey",
+    "subtitle": "Designed to keep every residential or commercial inquiry calm, structured, and transparent.",
+    "steps": [
+      {
+        "number": "01",
+        "title": "Consultation",
+        "description": "We begin by understanding your goals, site context, preferred aesthetic, and practical timeline via WhatsApp or in-person briefing.",
+        "deliverable": "Project Brief & Initial Guidance"
+      },
+      {
+        "number": "02",
+        "title": "Design & Planning",
+        "description": "Concepts, layouts, material direction, and scope alignment take shape collaboratively before work progresses on site.",
+        "deliverable": "Layouts, Direction & Scope Plan"
+      },
+      {
+        "number": "03",
+        "title": "Project Delivery",
+        "description": "Careful execution, coordination, and finishing review culminate in a calm, thorough handover of your space.",
+        "deliverable": "Quality Review & Handover"
+      }
+    ]
+  },
+  "gallery": {
+    "eyebrow": "Work Gallery",
+    "title": "Architectural Perspectives & Material Moments",
+    "subtitle": "Select any architectural plate to inspect it in full-screen lightbox view.",
+    "openLightbox": "Open image in lightbox",
+    "counterTemplate": "{current} / {total}"
+  },
+  "testimonials": {
+    "eyebrow": "Client Perspectives",
+    "title": "Voices Behind Every Finished Space",
+    "subtitle": "Sample client perspective drafts reflecting Royal Village’s finishing standards in Qatar.",
+    "disclaimer": "Sample drafts only — no personal names, star ratings, or fabricated endorsements are published. Replace src/data/testimonials.ts with approved client reviews."
+  },
+  "contact": {
+    "eyebrow": "Contact Us",
+    "title": "Begin Your Project Conversation",
+    "subtitle": "Reach Royal Village Qatar directly on WhatsApp or prepare your inquiry details using the form below.",
+    "formHeading": "Project Inquiry Form",
+    "frontendOnlyNote": "Frontend preview: Submitting validates your details locally and prepares a ready-to-send WhatsApp message. No backend email is sent in this phase.",
+    "nameLabel": "Full Name",
+    "nameHint": "Enter your name as you would like us to address you.",
+    "nameError": "Please enter your full name (at least 2 characters).",
+    "phoneLabel": "Phone / WhatsApp Number",
+    "phoneHint": "Example: +974 XXXX XXXX",
+    "phoneError": "Please enter a valid phone or WhatsApp number.",
+    "emailLabel": "Email Address",
+    "emailHint": "Format: you@example.com",
+    "emailError": "Enter an email address in the format you@example.com.",
+    "serviceLabel": "Service of Interest",
+    "servicePlaceholder": "Select a service category",
+    "serviceError": "Please choose a service category.",
+    "messageLabel": "Project Details",
+    "messageHint": "Share your area in Qatar, property type, or goals.",
+    "messageError": "Please include a short message (at least 10 characters).",
+    "submitButton": "Validate & Prepare Inquiry",
+    "resetButton": "Submit Another Inquiry",
+    "demoSuccessTitle": "Demo Validation Complete — Message Not Sent",
+    "demoSuccessBody": "Because this phase is frontend-only with no backend connected, your form was not transmitted to a server. You can send these exact details directly on WhatsApp below.",
+    "sendViaWhatsapp": "Send Prepared Message on WhatsApp",
+    "infoTitle": "Company Details",
+    "phoneTitle": "Phone & WhatsApp",
+    "emailTitle": "Email",
+    "addressTitle": "Address",
+    "hoursTitle": "Working Hours",
+    "mapTitle": "Location Map",
+    "mapPlaceholderTitle": "Google Maps Embed Placeholder",
+    "mapPlaceholderBody": "Add your verified Google Maps iframe URL to siteConfig.contact.googleMapsEmbedUrl in src/config/site.ts.",
+    "directWhatsappTitle": "Prefer a direct conversation?",
+    "directWhatsappBody": "Start a WhatsApp inquiry anytime for consultations, villa ideas, or project updates.",
+    "requiredLabel": "Required"
+  },
+  "footer": {
+    "description": "Royal Village (رويال فيليج · @royalvillage.qa) — Details that make the difference across all types of interior and exterior finishes and decorations in Qatar.",
+    "quickLinks": "Quick Links",
+    "servicesHeading": "Services",
+    "contactHeading": "Contact",
+    "socialHeading": "Connect",
+    "rights": "© {year} Royal Village Qatar. All rights reserved.",
+    "placeholderFootnote": "Official Royal Village logo, WhatsApp (+974 50227735), email (info@royalvillage.co), Barwa Al Wakrah location, and social profiles are active.",
+    "languageLabel": "Language"
+  },
+  "whatsappMessages": {
+    "general": "Hello Royal Village Qatar, I would like to inquire about your services.",
+    "hero": "Hello Royal Village Qatar, I explored your website and would like to discuss a property or design project.",
+    "service": "Hello Royal Village Qatar, I would like to learn more about: {title}.",
+    "project": "Hello Royal Village Qatar, I am interested in a project similar to: {title}.",
+    "property": "Hello Royal Village Qatar, please share verified details for: {title}.",
+    "contactForm": "Hello Royal Village Qatar,\nName: {name}\nPhone: {phone}\nEmail: {email}\nService: {service}\nMessage: {message}"
+  }
+}
