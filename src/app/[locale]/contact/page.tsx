@@ -12,7 +12,7 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale: raw } = await params;
-  const locale: Locale = isValidLocale(raw) ? raw : "en";
+  const locale: Locale = isValidLocale(raw) ? raw : "ar";
   const dict = getDictionary(locale);
   return {
     title: dict.meta.contactTitle,

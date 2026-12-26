@@ -14,17 +14,17 @@ export default function NotFound() {
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <Link
-            href="/en"
+            href="/ar"
             className="inline-flex min-h-11 items-center gap-2 rounded-full bg-rv-navy px-6 text-sm font-semibold text-white transition-colors hover:bg-rv-navy-soft"
+          >
+            <span>الرئيسية بالعربية</span>
+          </Link>
+          <Link
+            href="/en"
+            className="inline-flex min-h-11 items-center gap-2 rounded-full border border-rv-navy/30 px-6 text-sm font-semibold text-rv-navy transition-colors hover:bg-rv-cream dark:border-white/30 dark:text-white"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             <span>English Home</span>
-          </Link>
-          <Link
-            href="/ar"
-            className="inline-flex min-h-11 items-center gap-2 rounded-full border border-rv-navy/30 px-6 text-sm font-semibold text-rv-navy transition-colors hover:bg-rv-cream"
-          >
-            <span>الرئيسية بالعربية</span>
           </Link>
         </div>
       </div>

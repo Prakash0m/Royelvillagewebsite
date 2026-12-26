@@ -74,8 +74,8 @@ export const siteConfig = {
     isPlaceholderSocial: false,
   },
 
-  locales: ["en", "ar"] as readonly Locale[],
-  defaultLocale: "en" as Locale,
+  locales: ["ar", "en"] as readonly Locale[],
+  defaultLocale: "ar" as Locale,
 
   // Feature flags allowing easy toggling for future backend integration
   features: {

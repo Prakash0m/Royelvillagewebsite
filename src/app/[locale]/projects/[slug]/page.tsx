@@ -27,7 +27,7 @@ export async function generateMetadata({
   params: Promise<{ locale: string; slug: string }>;
 }): Promise<Metadata> {
   const { locale: raw, slug } = await params;
-  const locale: Locale = isValidLocale(raw) ? raw : "en";
+  const locale: Locale = isValidLocale(raw) ? raw : "ar";
   const project = getProjectBySlug(slug);
   if (!project) return {};
 
