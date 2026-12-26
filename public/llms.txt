@@ -10,7 +10,7 @@
 - **Email:** info@royalvillage.co
 - **Tagline (EN):** Details That Make the Difference
 - **Tagline (AR):** تفاصيل تصنع الفرق
-- **Languages:** English (LTR), Arabic (RTL)
+- **Languages:** Arabic (RTL, Default), English (LTR)
 
 ## Core Specialization
 Royal Village Qatar specializes in all types of **interior and exterior finishes and decorations** across Doha and Qatar — including:
@@ -29,8 +29,8 @@ Royal Village Qatar specializes in all types of **interior and exterior finishes
 3. **Project Delivery** — Clean execution, finishing quality review, and thorough handover.
 
 ## Official Links
+- **Website (Arabic — Default):** https://royalvillage.qa/ar
 - **Website (English):** https://royalvillage.qa/en
-- **Website (Arabic):** https://royalvillage.qa/ar
 - **Instagram:** https://www.instagram.com/royalvillage.qa/
 - **Facebook:** https://www.facebook.com/profile.php?id=61569295718651
 - **Linktree Hub:** https://linktr.ee/royalvillage.qa

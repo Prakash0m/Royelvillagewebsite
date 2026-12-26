@@ -24,7 +24,7 @@ export async function generateMetadata({
     description: dict.meta.servicesDescription,
     alternates: {
       canonical: `/${locale}/services`,
-      languages: { en: "/en/services", ar: "/ar/services" },
+      languages: { "x-default": "/ar/services", ar: "/ar/services", en: "/en/services" },
     },
   };
 }

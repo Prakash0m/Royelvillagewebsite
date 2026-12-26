@@ -19,7 +19,7 @@ export async function generateMetadata({
     description: dict.meta.contactDescription,
     alternates: {
       canonical: `/${locale}/contact`,
-      languages: { en: "/en/contact", ar: "/ar/contact" },
+      languages: { "x-default": "/ar/contact", ar: "/ar/contact", en: "/en/contact" },
     },
   };
 }

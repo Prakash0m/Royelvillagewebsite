@@ -32,7 +32,7 @@ export async function generateMetadata({
     description: dict.meta.homeDescription,
     alternates: {
       canonical: `/${locale}`,
-      languages: { en: "/en", ar: "/ar" },
+      languages: { "x-default": "/ar", ar: "/ar", en: "/en" },
     },
   };
 }

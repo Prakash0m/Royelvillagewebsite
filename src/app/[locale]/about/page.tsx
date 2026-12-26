@@ -22,7 +22,7 @@ export async function generateMetadata({
     description: dict.meta.aboutDescription,
     alternates: {
       canonical: `/${locale}/about`,
-      languages: { en: "/en/about", ar: "/ar/about" },
+      languages: { "x-default": "/ar/about", ar: "/ar/about", en: "/en/about" },
     },
   };
 }

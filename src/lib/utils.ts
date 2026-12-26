@@ -10,7 +10,7 @@ export function isValidLocale(value: string): value is Locale {
 }
 
 export function getText(text: LocalizedText, locale: Locale): string {
-  return text[locale] ?? text.en;
+  return text[locale] ?? text.ar ?? text.en;
 }
 
 /**

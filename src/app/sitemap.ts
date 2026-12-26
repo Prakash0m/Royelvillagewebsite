@@ -16,8 +16,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
         priority: route === "" ? 1 : 0.8,
         alternates: {
           languages: {
-            en: `${siteConfig.url}/en${route}`,
+            "x-default": `${siteConfig.url}/ar${route}`,
             ar: `${siteConfig.url}/ar${route}`,
+            en: `${siteConfig.url}/en${route}`,
           },
         },
       });
@@ -31,8 +32,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
         priority: 0.7,
         alternates: {
           languages: {
-            en: `${siteConfig.url}/en/projects/${project.slug}`,
+            "x-default": `${siteConfig.url}/ar/projects/${project.slug}`,
             ar: `${siteConfig.url}/ar/projects/${project.slug}`,
+            en: `${siteConfig.url}/en/projects/${project.slug}`,
           },
         },
       });

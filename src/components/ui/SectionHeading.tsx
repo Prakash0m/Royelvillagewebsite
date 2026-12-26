@@ -18,7 +18,7 @@ export function SectionHeading({
   subtitle,
   align = "start",
   tone = "light",
-  locale = "en",
+  locale = "ar",
   className,
   as: HeadingTag = "h2",
 }: SectionHeadingProps) {

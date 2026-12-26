@@ -37,8 +37,9 @@ export async function generateMetadata({
     alternates: {
       canonical: `/${locale}/projects/${project.slug}`,
       languages: {
-        en: `/en/projects/${project.slug}`,
+        "x-default": `/ar/projects/${project.slug}`,
         ar: `/ar/projects/${project.slug}`,
+        en: `/en/projects/${project.slug}`,
       },
     },
   };
