@@ -436,21 +436,33 @@ export function Immersive3DSection({ locale }: Immersive3DSectionProps) {
             <p className="mt-2.5 text-xs leading-relaxed text-slate-200">
               {getText(selectedHotspot.detail, locale)}
             </p>
-            <a
-              href={buildWhatsAppUrl(
+            {(() => {
+              const spotWa = buildWhatsAppUrl(
                 isArabic
                   ? `مرحباً رويال فيليج قطر، أود الاستفسار عن تفاصيل: ${selectedHotspot.name.ar} (${selectedHotspot.material.ar}).`
                   : `Hello Royal Village Qatar, I would like to ask about: ${selectedHotspot.name.en} (${selectedHotspot.material.en}).`
-              )}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-4 inline-flex h-9 w-full items-center justify-center gap-2 rounded-full bg-[#15803d] px-4 text-xs font-semibold text-white transition-colors hover:bg-[#169044]"
-            >
-              <WhatsAppIcon variant="mono" className="h-4 w-4" />
-              <span>
-                {isArabic ? "استشارة عبر واتساب" : "Ask About This Finish"}
-              </span>
-            </a>
+              );
+              const label = isArabic ? "استشارة عبر واتساب" : "Ask About This Finish";
+              return spotWa ? (
+                <a
+                  href={spotWa}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-4 inline-flex h-9 w-full items-center justify-center gap-2 rounded-full bg-[#15803d] px-4 text-xs font-semibold text-white transition-colors hover:bg-[#169044]"
+                >
+                  <WhatsAppIcon variant="mono" className="h-4 w-4" />
+                  <span>{label}</span>
+                </a>
+              ) : (
+                <span
+                  aria-disabled="true"
+                  className="mt-4 inline-flex h-9 w-full items-center justify-center gap-2 rounded-full bg-white/12 px-4 text-xs font-medium text-white/70 cursor-default"
+                >
+                  <WhatsAppIcon variant="mono" className="h-4 w-4 opacity-75" />
+                  <span>{label}</span>
+                </span>
+              );
+            })()}
           </div>
         ) : null}
       </div>

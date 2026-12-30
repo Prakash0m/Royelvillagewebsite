@@ -304,21 +304,34 @@ export function Navbar({ locale, dict }: NavbarProps) {
               variant="glass"
             />
 
-            <a
-              href={waHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={cn(
-                "group hidden sm:inline-flex h-10 items-center gap-2 rounded-full ps-1.5 pe-4 text-[0.84rem] font-semibold text-white whitespace-nowrap transition-all duration-200 hover:-translate-y-[1px]",
-                isSolid ? "rv-wa-navy" : "rv-wa-glass-dark"
-              )}
-            >
-              <WhatsAppIcon
-                variant="badge"
-                className="h-7 w-7 transition-transform duration-200 group-hover:scale-105"
-              />
-              <span>{dict.common.whatsappShort}</span>
-            </a>
+            {waHref ? (
+              <a
+                href={waHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={cn(
+                  "group hidden sm:inline-flex h-10 items-center gap-2 rounded-full ps-1.5 pe-4 text-[0.84rem] font-semibold text-white whitespace-nowrap transition-all duration-200 hover:-translate-y-[1px]",
+                  isSolid ? "rv-wa-navy" : "rv-wa-glass-dark"
+                )}
+              >
+                <WhatsAppIcon
+                  variant="badge"
+                  className="h-7 w-7 transition-transform duration-200 group-hover:scale-105"
+                />
+                <span>{dict.common.whatsappShort}</span>
+              </a>
+            ) : (
+              <span
+                aria-disabled="true"
+                className={cn(
+                  "hidden sm:inline-flex h-10 items-center gap-2 rounded-full ps-1.5 pe-4 text-[0.84rem] font-semibold text-white/80 whitespace-nowrap opacity-75 cursor-default",
+                  isSolid ? "rv-wa-navy" : "rv-wa-glass-dark"
+                )}
+              >
+                <WhatsAppIcon variant="badge" className="h-7 w-7 opacity-80" />
+                <span>{dict.common.whatsappShort}</span>
+              </span>
+            )}
 
             <button
               type="button"

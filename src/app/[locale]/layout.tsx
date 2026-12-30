@@ -144,7 +144,9 @@ export default async function LocaleLayout({
     description: dict.meta.siteDescription,
     slogan: locale === "ar" ? "تفاصيل تصنع الفرق" : "Details That Make the Difference",
     url: `${siteConfig.url}/${locale}`,
-    telephone: siteConfig.contact.phoneDisplay,
+    ...(siteConfig.contact.whatsappNumber
+      ? { telephone: siteConfig.contact.phoneDisplay }
+      : {}),
     email: siteConfig.contact.email,
     image: `${siteConfig.url}/images/hero/hero-slide-1.jpg`,
     logo: `${siteConfig.url}${siteConfig.brand.logoStackedDarkPath}`,

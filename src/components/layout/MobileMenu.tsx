@@ -133,16 +133,26 @@ export function MobileMenu({ open, onClose, locale, dict, navItems }: MobileMenu
               variant="glass"
             />
           </div>
-          <a
-            href={waHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={onClose}
-            className="rv-wa-navy inline-flex min-h-12 w-full items-center justify-center gap-2.5 rounded-full ps-2 pe-5 text-sm font-semibold text-white transition-transform duration-200 hover:-translate-y-0.5"
-          >
-            <WhatsAppIcon variant="badge" className="h-8 w-8" />
-            <span>{dict.common.whatsappCta}</span>
-          </a>
+          {waHref ? (
+            <a
+              href={waHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={onClose}
+              className="rv-wa-navy inline-flex min-h-12 w-full items-center justify-center gap-2.5 rounded-full ps-2 pe-5 text-sm font-semibold text-white transition-transform duration-200 hover:-translate-y-0.5"
+            >
+              <WhatsAppIcon variant="badge" className="h-8 w-8" />
+              <span>{dict.common.whatsappCta}</span>
+            </a>
+          ) : (
+            <span
+              aria-disabled="true"
+              className="rv-wa-navy inline-flex min-h-12 w-full items-center justify-center gap-2.5 rounded-full ps-2 pe-5 text-sm font-semibold text-white/80 opacity-75 cursor-default"
+            >
+              <WhatsAppIcon variant="badge" className="h-8 w-8 opacity-80" />
+              <span>{dict.common.whatsappCta}</span>
+            </span>
+          )}
         </div>
       </div>
     </dialog>

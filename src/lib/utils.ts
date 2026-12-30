@@ -19,12 +19,9 @@ export function getText(text: LocalizedText, locale: Locale): string {
  */
 export function buildWhatsAppUrl(message: string): string {
   const digits = siteConfig.contact.whatsappNumber.replace(/[^\d]/g, "");
+  if (!digits) return "";
   const encoded = encodeURIComponent(message);
-  // Keep exact requested URL pattern even when placeholder X digits are present
-  const target = siteConfig.contact.isPlaceholderPhone
-    ? siteConfig.contact.whatsappNumber
-    : digits;
-  return `https://wa.me/${target}?text=${encoded}`;
+  return `https://wa.me/${digits}?text=${encoded}`;
 }
 
 export function localizePath(locale: Locale, path: string = "/"): string {

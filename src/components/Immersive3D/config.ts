@@ -361,7 +361,9 @@ export const VILLA_HOTSPOTS: readonly VillaHotspot[] = [
 ];
 
 export const IMMERSIVE_CTA = {
-  whatsappUrl: `https://wa.me/${siteConfig.contact.whatsappNumber}`,
+  whatsappUrl: siteConfig.contact.whatsappNumber
+    ? `https://wa.me/${siteConfig.contact.whatsappNumber}`
+    : "",
   projectsPath: "/projects",
   finalWhatsappMessage: {
     en: "Hello Royal Village Qatar, I just explored your 3D Interior Experience and would like to book a consultation.",

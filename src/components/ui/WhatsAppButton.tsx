@@ -23,23 +23,18 @@ export function WhatsAppButton({
   ariaLabel,
 }: WhatsAppButtonProps) {
   const href = buildWhatsAppUrl(message);
-
-  return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={ariaLabel || label}
-      className={buttonClasses(
-        variant,
-        size,
-        cn(
-          "group transition-all duration-200 hover:-translate-y-0.5",
-          showIcon && variant === "whatsapp" && "ps-2.5 pe-5",
-          className
-        )
-      )}
-    >
+  const classes = buttonClasses(
+    variant,
+    size,
+    cn(
+      "group transition-all duration-200",
+      href ? "hover:-translate-y-0.5" : "cursor-default opacity-80",
+      showIcon && variant === "whatsapp" && "ps-2.5 pe-5",
+      className
+    )
+  );
+  const inner = (
+    <>
       {showIcon ? (
         variant === "whatsapp" ? (
           <WhatsAppIcon variant="badge" className="h-7 w-7 transition-transform duration-200 group-hover:scale-105" />
@@ -48,6 +43,26 @@ export function WhatsAppButton({
         )
       ) : null}
       <span>{label}</span>
+    </>
+  );
+
+  if (!href) {
+    return (
+      <span aria-disabled="true" className={classes}>
+        {inner}
+      </span>
+    );
+  }
+
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={ariaLabel || label}
+      className={classes}
+    >
+      {inner}
     </a>
   );
 }
@@ -64,6 +79,7 @@ export function FloatingWhatsApp({
   ariaLabel,
 }: FloatingWhatsAppProps) {
   const href = buildWhatsAppUrl(message);
+  if (!href) return null;
 
   return (
     <div className="fixed bottom-4 end-4 z-40 sm:bottom-6 sm:end-6">

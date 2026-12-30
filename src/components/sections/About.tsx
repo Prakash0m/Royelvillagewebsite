@@ -107,15 +107,21 @@ export function About({ locale, dict, showCta = true }: AboutProps) {
                   <span aria-hidden="true" className="text-rv-border">
                     ·
                   </span>
-                  <a
-                    href={siteConfig.social.instagramUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    dir="ltr"
-                    className="lowercase tracking-normal text-rv-muted transition-colors hover:text-rv-green-text"
-                  >
-                    {siteConfig.social.instagramHandle}
-                  </a>
+                  {siteConfig.social.instagramUrl ? (
+                    <a
+                      href={siteConfig.social.instagramUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      dir="ltr"
+                      className="lowercase tracking-normal text-rv-muted transition-colors hover:text-rv-green-text"
+                    >
+                      {siteConfig.social.instagramHandle}
+                    </a>
+                  ) : (
+                    <span dir="ltr" className="lowercase tracking-normal text-rv-muted">
+                      {siteConfig.social.instagramHandle}
+                    </span>
+                  )}
                 </div>
 
                 <h2

@@ -83,26 +83,46 @@ export function InstagramGallery({ locale, dict }: InstagramGalleryProps) {
           />
 
           <div className="flex flex-wrap items-center gap-3 self-start lg:self-end shrink-0">
-            <a
-              href={siteConfig.social.facebookUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/25 bg-white/10 px-5 text-sm font-semibold text-white transition-colors hover:bg-white/18"
-            >
-              <FacebookIcon className="h-4 w-4 shrink-0" />
-              <span>Facebook</span>
-            </a>
+            {siteConfig.social.facebookUrl ? (
+              <a
+                href={siteConfig.social.facebookUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/25 bg-white/10 px-5 text-sm font-semibold text-white transition-colors hover:bg-white/18"
+              >
+                <FacebookIcon className="h-4 w-4 shrink-0" />
+                <span>Facebook</span>
+              </a>
+            ) : (
+              <span
+                aria-disabled="true"
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/15 bg-white/5 px-5 text-sm font-medium text-white/60 cursor-default"
+              >
+                <FacebookIcon className="h-4 w-4 shrink-0 opacity-70" />
+                <span>Facebook</span>
+              </span>
+            )}
 
-            <a
-              href={siteConfig.social.instagramUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full bg-rv-green px-6 text-sm font-semibold text-rv-navy-deep transition-colors hover:bg-rv-green-hover"
-            >
-              <InstagramIcon className="h-4 w-4 shrink-0" />
-              <span>{dict.instagram.viewProfile}</span>
-              <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
-            </a>
+            {siteConfig.social.instagramUrl ? (
+              <a
+                href={siteConfig.social.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full bg-rv-green px-6 text-sm font-semibold text-rv-navy-deep transition-colors hover:bg-rv-green-hover"
+              >
+                <InstagramIcon className="h-4 w-4 shrink-0" />
+                <span>{dict.instagram.viewProfile}</span>
+                <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
+              </a>
+            ) : (
+              <span
+                aria-disabled="true"
+                className="inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full border border-white/15 bg-white/5 px-6 text-sm font-medium text-white/60 cursor-default"
+              >
+                <InstagramIcon className="h-4 w-4 shrink-0 opacity-70" />
+                <span>{dict.instagram.viewProfile}</span>
+              </span>
+            )}
           </div>
         </div>
 
@@ -236,26 +256,28 @@ export function InstagramGallery({ locale, dict }: InstagramGalleryProps) {
               <p className="text-sm leading-relaxed text-slate-300">
                 {getText(selectedReel.caption, locale)}
               </p>
-              <a
-                href={selectedReel.instagramUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-rv-green px-5 text-sm font-semibold text-rv-navy-deep transition-colors hover:bg-rv-green-hover"
-              >
-                {selectedReel.source === "pinterest" ? (
-                  <PinterestIcon className="h-4 w-4" />
-                ) : (
-                  <InstagramIcon className="h-4 w-4" />
-                )}
-                <span>
-                  {selectedReel.source === "pinterest"
-                    ? locale === "ar"
-                      ? "شاهد على بنترست"
-                      : "Watch on Pinterest"
-                    : dict.instagram.watchOnInstagram}
-                </span>
-                <ExternalLink className="h-4 w-4" aria-hidden="true" />
-              </a>
+              {selectedReel.instagramUrl ? (
+                <a
+                  href={selectedReel.instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-rv-green px-5 text-sm font-semibold text-rv-navy-deep transition-colors hover:bg-rv-green-hover"
+                >
+                  {selectedReel.source === "pinterest" ? (
+                    <PinterestIcon className="h-4 w-4" />
+                  ) : (
+                    <InstagramIcon className="h-4 w-4" />
+                  )}
+                  <span>
+                    {selectedReel.source === "pinterest"
+                      ? locale === "ar"
+                        ? "شاهد على بنترست"
+                        : "Watch on Pinterest"
+                      : dict.instagram.watchOnInstagram}
+                  </span>
+                  <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                </a>
+              ) : null}
             </div>
           </div>
         ) : null}

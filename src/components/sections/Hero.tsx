@@ -285,17 +285,27 @@ export function Hero({ locale, dict }: HeroProps) {
             transition={{ duration: 0.6, delay: 0.48 }}
             className="mt-7"
           >
-            <a
-              href={waHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-sm font-medium text-slate-100 transition-colors hover:text-rv-green"
-            >
-              <WhatsAppIcon variant="brand" className="h-5 w-5" />
-              <span className="underline decoration-white/30 underline-offset-4">
-                {dict.hero.whatsappHint}
+            {waHref ? (
+              <a
+                href={waHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-sm font-medium text-slate-100 transition-colors hover:text-rv-green"
+              >
+                <WhatsAppIcon variant="brand" className="h-5 w-5" />
+                <span className="underline decoration-white/30 underline-offset-4">
+                  {dict.hero.whatsappHint}
+                </span>
+              </a>
+            ) : (
+              <span
+                aria-disabled="true"
+                className="inline-flex items-center gap-2 text-sm font-medium text-slate-200/75 cursor-default"
+              >
+                <WhatsAppIcon variant="brand" className="h-5 w-5 opacity-75" />
+                <span>{dict.hero.whatsappHint}</span>
               </span>
-            </a>
+            )}
           </motion.div>
         </div>
       </div>

@@ -513,15 +513,25 @@ export function Contact({ locale, dict, asHeading = "h2" }: ContactProps) {
                     <Button type="submit" variant="navy" size="lg">
                       <span>{dict.contact.submitButton}</span>
                     </Button>
-                    <a
-                      href={buildWhatsAppUrl(dict.whatsappMessages.general)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex min-h-12 items-center gap-2 px-4 text-sm font-semibold text-[#166534] underline decoration-[#166534]/35 underline-offset-4 transition-colors hover:text-[#14532D] dark:text-[#4ade80] dark:decoration-[#4ade80]/40"
-                    >
-                      <WhatsAppIcon variant="brand" className="h-5 w-5" />
-                      <span>{dict.common.whatsappCta}</span>
-                    </a>
+                    {buildWhatsAppUrl(dict.whatsappMessages.general) ? (
+                      <a
+                        href={buildWhatsAppUrl(dict.whatsappMessages.general)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex min-h-12 items-center gap-2 px-4 text-sm font-semibold text-[#166534] underline decoration-[#166534]/35 underline-offset-4 transition-colors hover:text-[#14532D] dark:text-[#4ade80] dark:decoration-[#4ade80]/40"
+                      >
+                        <WhatsAppIcon variant="brand" className="h-5 w-5" />
+                        <span>{dict.common.whatsappCta}</span>
+                      </a>
+                    ) : (
+                      <span
+                        aria-disabled="true"
+                        className="inline-flex min-h-12 items-center gap-2 px-4 text-sm font-medium text-rv-muted cursor-default"
+                      >
+                        <WhatsAppIcon variant="brand" className="h-5 w-5 opacity-70" />
+                        <span>{dict.common.whatsappCta}</span>
+                      </span>
+                    )}
                   </div>
                 </form>
               )}
@@ -623,33 +633,63 @@ export function Contact({ locale, dict, asHeading = "h2" }: ContactProps) {
                   {dict.footer.socialHeading}
                 </p>
                 <div className="mt-3 flex flex-wrap gap-2">
-                  <a
-                    href={siteConfig.social.instagramUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex min-h-10 items-center gap-2 rounded-full border border-rv-border bg-rv-bg px-3.5 text-xs font-semibold text-rv-navy transition-colors hover:border-rv-navy hover:bg-rv-cream dark:text-slate-100 dark:hover:border-rv-green"
-                  >
-                    <InstagramIcon className="h-4 w-4 text-[#E1306C]" />
-                    <span>{siteConfig.social.instagramHandle}</span>
-                  </a>
-                  <a
-                    href={siteConfig.social.facebookUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex min-h-10 items-center gap-2 rounded-full border border-rv-border bg-rv-bg px-3.5 text-xs font-semibold text-rv-navy transition-colors hover:border-rv-navy hover:bg-rv-cream dark:text-slate-100 dark:hover:border-rv-green"
-                  >
-                    <FacebookIcon className="h-4 w-4 text-[#1877F2]" />
-                    <span>Facebook</span>
-                  </a>
-                  <a
-                    href={siteConfig.social.linktreeUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex min-h-10 items-center gap-2 rounded-full border border-rv-border bg-rv-bg px-3.5 text-xs font-semibold text-rv-navy transition-colors hover:border-rv-navy hover:bg-rv-cream dark:text-slate-100 dark:hover:border-rv-green"
-                  >
-                    <LinkHubIcon className="h-4 w-4 text-rv-green-text" />
-                    <span>Linktree</span>
-                  </a>
+                  {siteConfig.social.instagramUrl ? (
+                    <a
+                      href={siteConfig.social.instagramUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-10 items-center gap-2 rounded-full border border-rv-border bg-rv-bg px-3.5 text-xs font-semibold text-rv-navy transition-colors hover:border-rv-navy hover:bg-rv-cream dark:text-slate-100 dark:hover:border-rv-green"
+                    >
+                      <InstagramIcon className="h-4 w-4 text-[#E1306C]" />
+                      <span>{siteConfig.social.instagramHandle}</span>
+                    </a>
+                  ) : (
+                    <span
+                      aria-disabled="true"
+                      className="inline-flex min-h-10 items-center gap-2 rounded-full border border-rv-border bg-rv-bg px-3.5 text-xs font-medium text-rv-muted cursor-default"
+                    >
+                      <InstagramIcon className="h-4 w-4 text-[#E1306C] opacity-70" />
+                      <span>{siteConfig.social.instagramHandle}</span>
+                    </span>
+                  )}
+                  {siteConfig.social.facebookUrl ? (
+                    <a
+                      href={siteConfig.social.facebookUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-10 items-center gap-2 rounded-full border border-rv-border bg-rv-bg px-3.5 text-xs font-semibold text-rv-navy transition-colors hover:border-rv-navy hover:bg-rv-cream dark:text-slate-100 dark:hover:border-rv-green"
+                    >
+                      <FacebookIcon className="h-4 w-4 text-[#1877F2]" />
+                      <span>Facebook</span>
+                    </a>
+                  ) : (
+                    <span
+                      aria-disabled="true"
+                      className="inline-flex min-h-10 items-center gap-2 rounded-full border border-rv-border bg-rv-bg px-3.5 text-xs font-medium text-rv-muted cursor-default"
+                    >
+                      <FacebookIcon className="h-4 w-4 text-[#1877F2] opacity-70" />
+                      <span>Facebook</span>
+                    </span>
+                  )}
+                  {siteConfig.social.linktreeUrl ? (
+                    <a
+                      href={siteConfig.social.linktreeUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-10 items-center gap-2 rounded-full border border-rv-border bg-rv-bg px-3.5 text-xs font-semibold text-rv-navy transition-colors hover:border-rv-navy hover:bg-rv-cream dark:text-slate-100 dark:hover:border-rv-green"
+                    >
+                      <LinkHubIcon className="h-4 w-4 text-rv-green-text" />
+                      <span>Linktree</span>
+                    </a>
+                  ) : (
+                    <span
+                      aria-disabled="true"
+                      className="inline-flex min-h-10 items-center gap-2 rounded-full border border-rv-border bg-rv-bg px-3.5 text-xs font-medium text-rv-muted cursor-default"
+                    >
+                      <LinkHubIcon className="h-4 w-4 text-rv-green-text opacity-70" />
+                      <span>Linktree</span>
+                    </span>
+                  )}
                 </div>
               </div>
             </div>

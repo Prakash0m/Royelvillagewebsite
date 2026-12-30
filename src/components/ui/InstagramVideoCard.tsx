@@ -208,15 +208,24 @@ export function InstagramVideoCard({
         >
           {dict.instagram.playPreview}
         </button>
-        <a
-          href={reel.instagramUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-1 text-xs font-medium text-slate-200 transition-colors hover:text-rv-green"
-        >
-          <span>{watchLabel}</span>
-          <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-        </a>
+        {reel.instagramUrl ? (
+          <a
+            href={reel.instagramUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 text-xs font-medium text-slate-200 transition-colors hover:text-rv-green"
+          >
+            <span>{watchLabel}</span>
+            <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+          </a>
+        ) : (
+          <span
+            aria-disabled="true"
+            className="inline-flex items-center gap-1 text-xs font-medium text-white/50 cursor-default"
+          >
+            <span>{watchLabel}</span>
+          </span>
+        )}
       </div>
     </article>
   );

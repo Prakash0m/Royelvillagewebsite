@@ -49,42 +49,82 @@ export function Footer({ locale, dict }: FooterProps) {
               {dict.footer.description}
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-3">
-              <a
-                href={waHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group rv-wa-glass-dark inline-flex min-h-11 items-center gap-2.5 rounded-full ps-1.5 pe-4 text-sm font-semibold text-white transition-all duration-200 hover:-translate-y-0.5"
-              >
-                <WhatsAppIcon variant="badge" className="h-8 w-8 transition-transform duration-200 group-hover:scale-105" />
-                <span>{dict.common.whatsappShort}</span>
-              </a>
-              <a
-                href={siteConfig.social.instagramUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/20 px-4 text-sm font-medium text-white transition-colors hover:border-rv-green hover:text-rv-green"
-              >
-                <InstagramIcon className="h-4 w-4 shrink-0" />
-                <span>Instagram</span>
-              </a>
-              <a
-                href={siteConfig.social.facebookUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/20 px-4 text-sm font-medium text-white transition-colors hover:border-rv-green hover:text-rv-green"
-              >
-                <FacebookIcon className="h-4 w-4 shrink-0" />
-                <span>Facebook</span>
-              </a>
-              <a
-                href={siteConfig.social.linktreeUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/20 px-4 text-sm font-medium text-white transition-colors hover:border-rv-green hover:text-rv-green"
-              >
-                <LinkHubIcon className="h-4 w-4 shrink-0" />
-                <span>{locale === "ar" ? "جميع الروابط" : "All Links"}</span>
-              </a>
+              {waHref ? (
+                <a
+                  href={waHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group rv-wa-glass-dark inline-flex min-h-11 items-center gap-2.5 rounded-full ps-1.5 pe-4 text-sm font-semibold text-white transition-all duration-200 hover:-translate-y-0.5"
+                >
+                  <WhatsAppIcon variant="badge" className="h-8 w-8 transition-transform duration-200 group-hover:scale-105" />
+                  <span>{dict.common.whatsappShort}</span>
+                </a>
+              ) : (
+                <span
+                  aria-disabled="true"
+                  className="rv-wa-glass-dark inline-flex min-h-11 items-center gap-2.5 rounded-full ps-1.5 pe-4 text-sm font-semibold text-white/75 opacity-75 cursor-default"
+                >
+                  <WhatsAppIcon variant="badge" className="h-8 w-8 opacity-75" />
+                  <span>{dict.common.whatsappShort}</span>
+                </span>
+              )}
+              {siteConfig.social.instagramUrl ? (
+                <a
+                  href={siteConfig.social.instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/20 px-4 text-sm font-medium text-white transition-colors hover:border-rv-green hover:text-rv-green"
+                >
+                  <InstagramIcon className="h-4 w-4 shrink-0" />
+                  <span>Instagram</span>
+                </a>
+              ) : (
+                <span
+                  aria-disabled="true"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/15 px-4 text-sm font-medium text-white/60 cursor-default"
+                >
+                  <InstagramIcon className="h-4 w-4 shrink-0 opacity-70" />
+                  <span>Instagram</span>
+                </span>
+              )}
+              {siteConfig.social.facebookUrl ? (
+                <a
+                  href={siteConfig.social.facebookUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/20 px-4 text-sm font-medium text-white transition-colors hover:border-rv-green hover:text-rv-green"
+                >
+                  <FacebookIcon className="h-4 w-4 shrink-0" />
+                  <span>Facebook</span>
+                </a>
+              ) : (
+                <span
+                  aria-disabled="true"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/15 px-4 text-sm font-medium text-white/60 cursor-default"
+                >
+                  <FacebookIcon className="h-4 w-4 shrink-0 opacity-70" />
+                  <span>Facebook</span>
+                </span>
+              )}
+              {siteConfig.social.linktreeUrl ? (
+                <a
+                  href={siteConfig.social.linktreeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/20 px-4 text-sm font-medium text-white transition-colors hover:border-rv-green hover:text-rv-green"
+                >
+                  <LinkHubIcon className="h-4 w-4 shrink-0" />
+                  <span>{locale === "ar" ? "جميع الروابط" : "All Links"}</span>
+                </a>
+              ) : (
+                <span
+                  aria-disabled="true"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/15 px-4 text-sm font-medium text-white/60 cursor-default"
+                >
+                  <LinkHubIcon className="h-4 w-4 shrink-0 opacity-70" />
+                  <span>{locale === "ar" ? "جميع الروابط" : "All Links"}</span>
+                </span>
+              )}
             </div>
           </div>
 

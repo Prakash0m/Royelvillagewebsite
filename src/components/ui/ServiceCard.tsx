@@ -93,15 +93,25 @@ export function ServiceCard({ service, locale, dict, className }: ServiceCardPro
             />
           </Link>
 
-          <a
-            href={waHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-full border border-[#166534]/25 bg-white px-3 py-1.5 text-xs font-semibold text-[#14532D] transition-colors hover:bg-[#25D366]/12 hover:border-[#25D366]/60 dark:border-[#25D366]/35 dark:bg-[#25D366]/10 dark:text-[#86efac]"
-          >
-            <WhatsAppIcon variant="brand" className="h-4 w-4" />
-            <span>{dict.services.inquireService}</span>
-          </a>
+          {waHref ? (
+            <a
+              href={waHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#166534]/25 bg-white px-3 py-1.5 text-xs font-semibold text-[#14532D] transition-colors hover:bg-[#25D366]/12 hover:border-[#25D366]/60 dark:border-[#25D366]/35 dark:bg-[#25D366]/10 dark:text-[#86efac]"
+            >
+              <WhatsAppIcon variant="brand" className="h-4 w-4" />
+              <span>{dict.services.inquireService}</span>
+            </a>
+          ) : (
+            <span
+              aria-disabled="true"
+              className="inline-flex items-center gap-1.5 rounded-full border border-rv-border bg-rv-cream/60 px-3 py-1.5 text-xs font-medium text-rv-muted cursor-default"
+            >
+              <WhatsAppIcon variant="brand" className="h-4 w-4 opacity-70" />
+              <span>{dict.services.inquireService}</span>
+            </span>
+          )}
         </div>
       </div>
     </article>

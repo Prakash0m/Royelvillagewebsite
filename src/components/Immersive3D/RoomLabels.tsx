@@ -226,26 +226,45 @@ export function RoomLabels({
                   </Link>
                 </motion.div>
 
-                <motion.a
-                  href={waHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  whileHover={{ y: -1.5, scale: 1.02 }}
-                  whileTap={{ scale: 0.97 }}
-                  className={cn(
-                    "inline-flex h-9 items-center justify-center gap-2 rounded-full border ps-1.5 pe-4 text-xs font-semibold backdrop-blur-md transition-colors",
-                    isDay
-                      ? "border-[#123454]/20 bg-[#123454]/78 text-white hover:bg-[#123454]/92"
-                      : "border-white/28 bg-white/14 text-white hover:bg-white/24"
-                  )}
-                >
-                  <WhatsAppIcon variant="badge" className="h-6 w-6" />
-                  <span>
-                    {isArabic
-                      ? "احجز استشارة عبر واتساب"
-                      : "Book a Consultation on WhatsApp"}
+                {waHref ? (
+                  <motion.a
+                    href={waHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    whileHover={{ y: -1.5, scale: 1.02 }}
+                    whileTap={{ scale: 0.97 }}
+                    className={cn(
+                      "inline-flex h-9 items-center justify-center gap-2 rounded-full border ps-1.5 pe-4 text-xs font-semibold backdrop-blur-md transition-colors",
+                      isDay
+                        ? "border-[#123454]/20 bg-[#123454]/78 text-white hover:bg-[#123454]/92"
+                        : "border-white/28 bg-white/14 text-white hover:bg-white/24"
+                    )}
+                  >
+                    <WhatsAppIcon variant="badge" className="h-6 w-6" />
+                    <span>
+                      {isArabic
+                        ? "احجز استشارة عبر واتساب"
+                        : "Book a Consultation on WhatsApp"}
+                    </span>
+                  </motion.a>
+                ) : (
+                  <span
+                    aria-disabled="true"
+                    className={cn(
+                      "inline-flex h-9 items-center justify-center gap-2 rounded-full border ps-1.5 pe-4 text-xs font-semibold opacity-75 backdrop-blur-md cursor-default",
+                      isDay
+                        ? "border-[#123454]/15 bg-[#123454]/60 text-white"
+                        : "border-white/20 bg-white/10 text-white/80"
+                    )}
+                  >
+                    <WhatsAppIcon variant="badge" className="h-6 w-6 opacity-80" />
+                    <span>
+                      {isArabic
+                        ? "احجز استشارة عبر واتساب"
+                        : "Book a Consultation on WhatsApp"}
+                    </span>
                   </span>
-                </motion.a>
+                )}
               </motion.div>
             </div>
           </motion.div>

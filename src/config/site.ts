@@ -35,10 +35,10 @@ export const siteConfig = {
   },
 
   contact: {
-    // Verified WhatsApp & contact details from official Royal Village Qatar assets
-    whatsappNumber: "97450227735",
-    phoneDisplay: "+974 50227735",
-    isPlaceholderPhone: false,
+    // Contact number masked and unlinked per request
+    whatsappNumber: "",
+    phoneDisplay: "+974 **** ****",
+    isPlaceholderPhone: true,
     email: "info@royalvillage.co",
     isPlaceholderEmail: false,
     address: {
@@ -64,14 +64,14 @@ export const siteConfig = {
   },
 
   social: {
-    // Official verified Royal Village Qatar social profiles
-    instagramUrl: "https://www.instagram.com/royalvillage.qa/",
+    // Social media profiles unlinked per request
+    instagramUrl: "",
     instagramHandle: "@royalvillage.qa",
-    facebookUrl: "https://www.facebook.com/profile.php?id=61569295718651",
-    linktreeUrl: "https://linktr.ee/royalvillage.qa",
+    facebookUrl: "",
+    linktreeUrl: "",
     linkedinUrl: "",
     youtubeUrl: "",
-    isPlaceholderSocial: false,
+    isPlaceholderSocial: true,
   },
 
   locales: ["ar", "en"] as readonly Locale[],
